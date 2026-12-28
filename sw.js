@@ -1,5 +1,5 @@
-// Baladi service worker — baladi-back-v4-20261228 (network-first, purge old)
-const CACHE = "baladi-shell-back-v4-20261228";
+// Baladi service worker — baladi-seo-v5-20261228 (network-first, purge old)
+const CACHE = "baladi-shell-seo-v5-20261228";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));

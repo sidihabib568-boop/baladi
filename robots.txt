@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sidihabib568-boop.github.io/baladi/sitemap.xml
