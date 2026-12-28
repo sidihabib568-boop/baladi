@@ -6,7 +6,7 @@
 <title>بلدي — دليل الجالية العربية | باريس</title>
 <meta name="description" content="دليل الجالية العربية في باريس: محامون وأطباء ومترجمون ومتاجر حلال وشحن — بالعربية.">
 <meta name="theme-color" content="#064e3b">
-<link rel="manifest" href="manifest.webmanifest?v=baladi-cinematic-v2-20261228">
+<link rel="manifest" href="manifest.webmanifest?v=baladi-nav-v3-20261228">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <style>
@@ -91,13 +91,17 @@ nav.bottom{position:fixed;bottom:0;left:0;right:0;z-index:40;background:#fff;bor
 nav.bottom a{text-decoration:none;color:#33524a;font-size:11.5px;font-weight:800;text-align:center;display:flex;flex-direction:column;gap:2px;min-width:58px}
 nav.bottom .ic{font-size:20px;line-height:1}
 nav.bottom a.center{margin-top:-26px}
+nav.bottom a.on{color:#b8860b}
+nav.bottom a.on .ic{color:#b8860b}
+nav.bottom a.center.on span:last-child{color:#b8860b}
+[hidden]{display:none!important}
 nav.bottom a.center .ic{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#e7c65a,#b8860b);color:#064e3b;display:grid;place-items:center;font-size:24px;border:4px solid #fff;box-shadow:0 6px 16px rgba(184,134,11,.4);margin:0 auto}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}.gold{animation:none}.hero-bg,.hero>*,.marquee-track{animation:none}}
 </style>
 </head>
-<body data-version="baladi-cinematic-v2-20261228">
+<body data-version="baladi-nav-v3-20261228">
 <header>
   <div class="brand"><div class="logo">ب</div><div><b>بلدي</b><small data-i="tag">دليل الجالية العربية</small></div></div>
   <div class="lang">
@@ -107,14 +111,14 @@ nav.bottom a.center .ic{width:54px;height:54px;border-radius:50%;background:line
 
 <div id="installBar"><div><b data-i="installT">ثبّت «بلدي» على هاتفك</b><div class="note" style="color:#cfe5da" data-i="installS">يعمل مثل أي تطبيق، من المتصفح مباشرة</div></div><button id="installBtn" data-i="install">تثبيت التطبيق</button></div>
 
-<div class="hero"><div class="hero-bg" aria-hidden="true"></div>
+<div class="hero" id="hero"><div class="hero-bg" aria-hidden="true"></div>
   <div class="kicker" data-i="kicker">باريس · بداية الانطلاق</div>
   <h1><span data-i="h1a">بلدك…</span> <span class="gold" data-i="h1b">أينما كنت</span></h1>
   <p data-i="heroP">محامٍ يتكلم العربية، طبيب يفهمك، متجر حلال قريب، وشحن إلى بلدك — كل ذلك بالعربية في مدينتك.</p>
   <div class="glass"><input id="q" type="search" data-i-ph="searchPh" placeholder="ابحث: محامي، حلال، مترجم…"><button id="searchBtn" data-i="search">ابحث</button></div>
   <div class="trust"><span>✦ 28 نشاطًا في باريس</span><span>✦ بالعربية أولًا</span><span>✦ محامون · أطباء · حلال · شحن</span></div>
 </div>
-<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>باريس ✦ محامون ✦ أطباء ✦ مترجمون محلفون ✦ متاجر حلال ✦ شحن إلى بلدك ✦ بلدك… أينما كنت ✦</span><span>باريس ✦ محامون ✦ أطباء ✦ مترجمون محلفون ✦ متاجر حلال ✦ شحن إلى بلدك ✦ بلدك… أينما كنت ✦</span></div></div>
+<div class="marquee" id="marquee" aria-hidden="true"><div class="marquee-track"><span>باريس ✦ محامون ✦ أطباء ✦ مترجمون محلفون ✦ متاجر حلال ✦ شحن إلى بلدك ✦ بلدك… أينما كنت ✦</span><span>باريس ✦ محامون ✦ أطباء ✦ مترجمون محلفون ✦ متاجر حلال ✦ شحن إلى بلدك ✦ بلدك… أينما كنت ✦</span></div></div>
 
 <div class="chips" id="chips"></div>
 
@@ -125,7 +129,7 @@ nav.bottom a.center .ic{width:54px;height:54px;border-radius:50%;background:line
   <div class="empty" id="empty" hidden data-i="empty">لا نتائج — جرّب كلمة أخرى.</div>
 </section>
 
-<section class="reveal">
+<section class="reveal" id="citiesSec">
   <h2 data-i="citiesT">مدننا</h2>
   <p class="sub" data-i="citiesS">بدأنا بباريس، والمدن التالية قريبًا.</p>
   <div class="cities" id="cities"></div>
@@ -165,11 +169,11 @@ nav.bottom a.center .ic{width:54px;height:54px;border-radius:50%;background:line
 </footer>
 
 <nav class="bottom">
-  <a href="#add"><span class="ic">➕</span><span data-i="nAdd">أضف نشاطك</span></a>
-  <a href="#plans"><span class="ic">⭐</span><span data-i="nPlans">الخطط</span></a>
-  <a href="#listings" class="center"><span class="ic">⌂</span><span data-i="nHome">الرئيسية</span></a>
-  <a href="#" id="favNav"><span class="ic">♥</span><span data-i="nFav">المفضلة</span></a>
-  <a href="#listings"><span class="ic">◎</span><span data-i="nExplore">استكشف</span></a>
+  <a href="#add" data-page="add"><span class="ic">➕</span><span data-i="nAdd">أضف نشاطك</span></a>
+  <a href="#plans" data-page="plans"><span class="ic">⭐</span><span data-i="nPlans">الخطط</span></a>
+  <a href="#home" data-page="home" class="center"><span class="ic">⌂</span><span data-i="nHome">الرئيسية</span></a>
+  <a href="#favorites" data-page="favorites"><span class="ic">♥</span><span data-i="nFav">المفضلة</span></a>
+  <a href="#explore" data-page="explore"><span class="ic">◎</span><span data-i="nExplore">استكشف</span></a>
 </nav>
 
 <script>
@@ -206,9 +210,9 @@ const L=[
 ];
 const CITIES=[["باريس","Paris",1],["برلين","Berlin",0],["مدريد","Madrid",0],["بروكسل","Brussels",0],["لندن","London",0],["نيويورك","New York",0],["أمستردام","Amsterdam",0],["فيينا","Vienna",0]];
 const I={
-ar:{tag:"دليل الجالية العربية",installT:"ثبّت «بلدي» على هاتفك",installS:"يعمل مثل أي تطبيق، من المتصفح مباشرة",install:"تثبيت التطبيق",kicker:"باريس · بداية الانطلاق",h1a:"بلدك…",h1b:"أينما كنت",heroP:"محامٍ يتكلم العربية، طبيب يفهمك، متجر حلال قريب، وشحن إلى بلدك — كل ذلك بالعربية في مدينتك.",searchPh:"ابحث: محامي، حلال، مترجم…",search:"ابحث",listSub:"من مصادر عامة · ليسوا شركاء بعد — نتحقق ونتواصل قبل أي شراكة.",empty:"لا نتائج — جرّب كلمة أخرى.",citiesT:"مدننا",citiesS:"بدأنا بباريس، والمدن التالية قريبًا.",live:"يعمل الآن",soon:"قريبًا",plansT:"لأصحاب الأنشطة",plansS:"الظهور في الدليل مجاني. الظهور أولًا بخطة مدفوعة — الدفع تجريبي الآن حتى تفعيل بوابة الدفع.",plan1:"مميز",plan2:"الأول دائمًا",month:"/شهر",p1a:"ظهور قبل الأنشطة العادية",p1b:"شارة «مميز» ذهبية",p1c:"زر اتصال وواتساب",p2a:"أول نتيجة في مدينتك وفئتك",p2b:"بطاقة أكبر بصورة",p2c:"تقرير زوار واتصالات شهري",choose:"اختر الخطة",addT:"أضف نشاطك مجانًا",addS:"املأ النموذج وسنتحقق ونتواصل معك قبل النشر.",fName:"اسم النشاط",fCity:"المدينة (مثال: باريس)",fPhone:"الهاتف / واتساب",fDesc:"وصف قصير بالعربية",send:"إرسال الطلب",foot:"المعلومات من مصادر عامة وقد تتغير؛ تأكد من النشاط قبل الذهاب. لا نشاط شريك مدفوع دون موافقته.",nAdd:"أضف نشاطك",nPlans:"الخطط",nHome:"الرئيسية",nFav:"المفضلة",nExplore:"استكشف",call:"📞 اتصال",site:"الموقع ↗",src:"من مصادر عامة · ليس شريكًا بعد",paris:"باريس",results:"نشاطًا",favT:"المفضلة",demo:"الدفع تجريبي الآن — سنفعّل الدفع الحقيقي (بطاقة/Bankily) قريبًا ونخبرك.",added:"شكرًا! حفظنا طلبك على هذا الجهاز وسنتواصل للتحقق قبل النشر.",ios:"على آيفون: زر المشاركة ⬆ ثم «إضافة إلى الشاشة الرئيسية»."},
-fr:{tag:"Annuaire de la diaspora arabe",installT:"Installez « Baladi »",installS:"Comme une vraie application, depuis le navigateur",install:"Installer",kicker:"Paris · lancement",h1a:"Votre pays…",h1b:"où que vous soyez",heroP:"Avocat arabophone, médecin qui vous comprend, halal près de chez vous, envoi vers votre pays — en arabe, dans votre ville.",searchPh:"Rechercher : avocat, halal, traducteur…",search:"Chercher",listSub:"Sources publiques · pas encore partenaires — vérification avant tout partenariat.",empty:"Aucun résultat — essayez un autre mot.",citiesT:"Nos villes",citiesS:"Nous commençons par Paris, autres villes bientôt.",live:"En ligne",soon:"Bientôt",plansT:"Pour les commerces",plansS:"Inscription gratuite. Mise en avant payante — paiement en démonstration pour le moment.",plan1:"Premium",plan2:"Toujours premier",month:"/mois",p1a:"Avant les fiches ordinaires",p1b:"Badge doré « Premium »",p1c:"Boutons appel et WhatsApp",p2a:"Premier résultat ville + catégorie",p2b:"Grande carte avec photo",p2c:"Rapport mensuel visites/appels",choose:"Choisir",addT:"Ajoutez votre commerce gratuitement",addS:"Remplissez le formulaire, nous vérifierons avant publication.",fName:"Nom du commerce",fCity:"Ville (ex. Paris)",fPhone:"Téléphone / WhatsApp",fDesc:"Courte description",send:"Envoyer",foot:"Informations de sources publiques, susceptibles de changer ; vérifiez avant de vous déplacer. Aucun partenaire payant sans son accord.",nAdd:"Ajouter",nPlans:"Formules",nHome:"Accueil",nFav:"Favoris",nExplore:"Explorer",call:"📞 Appeler",site:"Site ↗",src:"Source publique · pas encore partenaire",paris:"Paris",results:"fiches",favT:"Favoris",demo:"Paiement en démonstration — le vrai paiement arrive bientôt.",added:"Merci ! Demande enregistrée sur cet appareil ; nous vérifierons avant publication.",ios:"Sur iPhone : Partager ⬆ puis « Sur l'écran d'accueil »."},
-en:{tag:"Arab diaspora directory",installT:"Install “Baladi”",installS:"Works like a real app, straight from the browser",install:"Install app",kicker:"Paris · launch city",h1a:"Your country…",h1b:"wherever you are",heroP:"An Arabic-speaking lawyer, a doctor who understands you, halal nearby, shipping home — in Arabic, in your city.",searchPh:"Search: lawyer, halal, translator…",search:"Search",listSub:"From public sources · not partners yet — we verify and contact before any partnership.",empty:"No results — try another word.",citiesT:"Our cities",citiesS:"Starting with Paris, more cities soon.",live:"Live now",soon:"Soon",plansT:"For businesses",plansS:"Listing is free. Featured placement is paid — payment is demo-only until the gateway is activated.",plan1:"Featured",plan2:"Always first",month:"/month",p1a:"Shown before regular listings",p1b:"Gold “Featured” badge",p1c:"Call & WhatsApp buttons",p2a:"First result in your city & category",p2b:"Larger card with photo",p2c:"Monthly visitors/calls report",choose:"Choose plan",addT:"Add your business free",addS:"Fill the form and we will verify and contact you before publishing.",fName:"Business name",fCity:"City (e.g. Paris)",fPhone:"Phone / WhatsApp",fDesc:"Short description",send:"Send request",foot:"Information from public sources may change; check with the business before going. No paid partner without their consent.",nAdd:"Add business",nPlans:"Plans",nHome:"Home",nFav:"Favorites",nExplore:"Explore",call:"📞 Call",site:"Website ↗",src:"Public source · not a partner yet",paris:"Paris",results:"listings",favT:"Favorites",demo:"Payment is demo-only for now — real payment (card/Bankily) coming soon.",added:"Thank you! Saved on this device; we will verify before publishing.",ios:"On iPhone: Share ⬆ then “Add to Home Screen”."}
+ar:{tag:"دليل الجالية العربية",installT:"ثبّت «بلدي» على هاتفك",installS:"يعمل مثل أي تطبيق، من المتصفح مباشرة",install:"تثبيت التطبيق",kicker:"باريس · بداية الانطلاق",h1a:"بلدك…",h1b:"أينما كنت",heroP:"محامٍ يتكلم العربية، طبيب يفهمك، متجر حلال قريب، وشحن إلى بلدك — كل ذلك بالعربية في مدينتك.",searchPh:"ابحث: محامي، حلال، مترجم…",search:"ابحث",listSub:"من مصادر عامة · ليسوا شركاء بعد — نتحقق ونتواصل قبل أي شراكة.",empty:"لا نتائج — جرّب كلمة أخرى.",citiesT:"مدننا",citiesS:"بدأنا بباريس، والمدن التالية قريبًا.",live:"يعمل الآن",soon:"قريبًا",plansT:"لأصحاب الأنشطة",plansS:"الظهور في الدليل مجاني. الظهور أولًا بخطة مدفوعة — الدفع تجريبي الآن حتى تفعيل بوابة الدفع.",plan1:"مميز",plan2:"الأول دائمًا",month:"/شهر",p1a:"ظهور قبل الأنشطة العادية",p1b:"شارة «مميز» ذهبية",p1c:"زر اتصال وواتساب",p2a:"أول نتيجة في مدينتك وفئتك",p2b:"بطاقة أكبر بصورة",p2c:"تقرير زوار واتصالات شهري",choose:"اختر الخطة",addT:"أضف نشاطك مجانًا",addS:"املأ النموذج وسنتحقق ونتواصل معك قبل النشر.",fName:"اسم النشاط",fCity:"المدينة (مثال: باريس)",fPhone:"الهاتف / واتساب",fDesc:"وصف قصير بالعربية",send:"إرسال الطلب",foot:"المعلومات من مصادر عامة وقد تتغير؛ تأكد من النشاط قبل الذهاب. لا نشاط شريك مدفوع دون موافقته.",nAdd:"أضف نشاطك",nPlans:"الخطط",nHome:"الرئيسية",nFav:"المفضلة",nExplore:"استكشف",call:"📞 اتصال",site:"الموقع ↗",src:"من مصادر عامة · ليس شريكًا بعد",paris:"باريس",results:"نشاطًا",favT:"المفضلة",favEmpty:"لا مفضلة بعد — اضغط ♡ على أي نشاط لحفظه هنا.",demo:"الدفع تجريبي الآن — سنفعّل الدفع الحقيقي (بطاقة/Bankily) قريبًا ونخبرك.",added:"شكرًا! حفظنا طلبك على هذا الجهاز وسنتواصل للتحقق قبل النشر.",ios:"على آيفون: زر المشاركة ⬆ ثم «إضافة إلى الشاشة الرئيسية»."},
+fr:{tag:"Annuaire de la diaspora arabe",installT:"Installez « Baladi »",installS:"Comme une vraie application, depuis le navigateur",install:"Installer",kicker:"Paris · lancement",h1a:"Votre pays…",h1b:"où que vous soyez",heroP:"Avocat arabophone, médecin qui vous comprend, halal près de chez vous, envoi vers votre pays — en arabe, dans votre ville.",searchPh:"Rechercher : avocat, halal, traducteur…",search:"Chercher",listSub:"Sources publiques · pas encore partenaires — vérification avant tout partenariat.",empty:"Aucun résultat — essayez un autre mot.",citiesT:"Nos villes",citiesS:"Nous commençons par Paris, autres villes bientôt.",live:"En ligne",soon:"Bientôt",plansT:"Pour les commerces",plansS:"Inscription gratuite. Mise en avant payante — paiement en démonstration pour le moment.",plan1:"Premium",plan2:"Toujours premier",month:"/mois",p1a:"Avant les fiches ordinaires",p1b:"Badge doré « Premium »",p1c:"Boutons appel et WhatsApp",p2a:"Premier résultat ville + catégorie",p2b:"Grande carte avec photo",p2c:"Rapport mensuel visites/appels",choose:"Choisir",addT:"Ajoutez votre commerce gratuitement",addS:"Remplissez le formulaire, nous vérifierons avant publication.",fName:"Nom du commerce",fCity:"Ville (ex. Paris)",fPhone:"Téléphone / WhatsApp",fDesc:"Courte description",send:"Envoyer",foot:"Informations de sources publiques, susceptibles de changer ; vérifiez avant de vous déplacer. Aucun partenaire payant sans son accord.",nAdd:"Ajouter",nPlans:"Formules",nHome:"Accueil",nFav:"Favoris",nExplore:"Explorer",call:"📞 Appeler",site:"Site ↗",src:"Source publique · pas encore partenaire",paris:"Paris",results:"fiches",favT:"Favoris",favEmpty:"Aucun favori — touchez ♡ sur une fiche pour la garder ici.",demo:"Paiement en démonstration — le vrai paiement arrive bientôt.",added:"Merci ! Demande enregistrée sur cet appareil ; nous vérifierons avant publication.",ios:"Sur iPhone : Partager ⬆ puis « Sur l'écran d'accueil »."},
+en:{tag:"Arab diaspora directory",installT:"Install “Baladi”",installS:"Works like a real app, straight from the browser",install:"Install app",kicker:"Paris · launch city",h1a:"Your country…",h1b:"wherever you are",heroP:"An Arabic-speaking lawyer, a doctor who understands you, halal nearby, shipping home — in Arabic, in your city.",searchPh:"Search: lawyer, halal, translator…",search:"Search",listSub:"From public sources · not partners yet — we verify and contact before any partnership.",empty:"No results — try another word.",citiesT:"Our cities",citiesS:"Starting with Paris, more cities soon.",live:"Live now",soon:"Soon",plansT:"For businesses",plansS:"Listing is free. Featured placement is paid — payment is demo-only until the gateway is activated.",plan1:"Featured",plan2:"Always first",month:"/month",p1a:"Shown before regular listings",p1b:"Gold “Featured” badge",p1c:"Call & WhatsApp buttons",p2a:"First result in your city & category",p2b:"Larger card with photo",p2c:"Monthly visitors/calls report",choose:"Choose plan",addT:"Add your business free",addS:"Fill the form and we will verify and contact you before publishing.",fName:"Business name",fCity:"City (e.g. Paris)",fPhone:"Phone / WhatsApp",fDesc:"Short description",send:"Send request",foot:"Information from public sources may change; check with the business before going. No paid partner without their consent.",nAdd:"Add business",nPlans:"Plans",nHome:"Home",nFav:"Favorites",nExplore:"Explore",call:"📞 Call",site:"Website ↗",src:"Public source · not a partner yet",paris:"Paris",results:"listings",favT:"Favorites",favEmpty:"No favorites yet — tap ♡ on any listing to save it here.",demo:"Payment is demo-only for now — real payment (card/Bankily) coming soon.",added:"Thank you! Saved on this device; we will verify before publishing.",ios:"On iPhone: Share ⬆ then “Add to Home Screen”."}
 };
 let lang=localStorage.getItem("baladi-lang")||"ar",cat="all",favOnly=false;
 let favs=new Set(JSON.parse(localStorage.getItem("baladi-favs")||"[]"));
@@ -225,7 +229,7 @@ function render(){
  <span class="cat">${CATS[r[1]][lang]||CATS[r[1]].ar}</span><p>${r[2]}</p><p class="addr">📍 ${r[3]}</p>
  <span class="src">${t("src")}</span>
  <div class="actions">${r[4]?`<a class="call" href="tel:${r[4]}">${t("call")}</a>`:""}<a class="site" href="${r[5]}" target="_blank" rel="noopener">${t("site")}</a></div></article>`).join("");
- $("#empty").hidden=rows.length>0;
+ $("#empty").hidden=rows.length>0;$("#empty").textContent=favOnly?t("favEmpty"):t("empty");
  document.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{const i=+b.dataset.fav;favs.has(i)?favs.delete(i):favs.add(i);localStorage.setItem("baladi-favs",JSON.stringify([...favs]));render()});
  renderChips();
 }
@@ -239,8 +243,20 @@ function applyLang(){
 }
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;applyLang()});
 $("#q").addEventListener("input",render);
-$("#searchBtn").onclick=()=>{$("#listings").scrollIntoView({behavior:"smooth"});render()};
-$("#favNav").onclick=e=>{e.preventDefault();favOnly=true;cat="all";render();$("#listings").scrollIntoView({behavior:"smooth"})};
+$("#searchBtn").onclick=()=>{showPage("explore");render()};
+let page="home";
+const PAGES={home:["hero","marquee","chips","listings","citiesSec"],explore:["chips","listings","citiesSec"],favorites:["listings"],plans:["plans"],add:["add"]};
+function showPage(name){
+ if(!PAGES[name])name="home";
+ page=name;favOnly=(name==="favorites");
+ if(name==="favorites")cat="all";
+ const show=new Set(PAGES[name]);
+ ["hero","marquee","chips","listings","citiesSec","plans","add"].forEach(id=>{const el=document.getElementById(id);if(el)el.hidden=!show.has(id)});
+ document.querySelectorAll("nav.bottom a[data-page]").forEach(a=>{const on=a.dataset.page===name;a.classList.toggle("on",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ render();window.scrollTo({top:0,behavior:"instant"});
+}
+document.querySelectorAll("nav.bottom a[data-page]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();const name=a.dataset.page;history.replaceState(null,"","#"+name);showPage(name)}));
+window.addEventListener("hashchange",()=>showPage(location.hash.replace("#","")||"home"));
 function demoPay(p){$("#payNote").textContent="€"+p+" — "+t("demo")}
 $("#addForm").onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const all=JSON.parse(localStorage.getItem("baladi-add")||"[]");all.push({...d,at:new Date().toISOString()});localStorage.setItem("baladi-add",JSON.stringify(all));$("#addNote").textContent=t("added");e.target.reset();renderChips()};
 let deferred=null;
@@ -249,8 +265,8 @@ if(/iphone|ipad/i.test(navigator.userAgent)&&!window.navigator.standalone)$("#in
 $("#installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred.userChoice;deferred=null;$("#installBar").style.display="none"}else alert(t("ios"))};
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
-applyLang();
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=baladi-cinematic-v2-20261228",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{})}
+applyLang();showPage(location.hash.replace("#","")||"home");
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=baladi-nav-v3-20261228",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{})}
 </script>
 </body>
 </html>
