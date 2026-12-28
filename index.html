@@ -6,7 +6,7 @@
 <title>بلدي — دليل الجالية العربية | باريس</title>
 <meta name="description" content="دليل الجالية العربية في باريس: محامون وأطباء ومترجمون ومتاجر حلال وشحن — بالعربية.">
 <meta name="theme-color" content="#064e3b">
-<link rel="manifest" href="manifest.webmanifest?v=baladi-v1-20261228">
+<link rel="manifest" href="manifest.webmanifest?v=baladi-cinematic-v2-20261228">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon.svg">
 <style>
@@ -21,12 +21,24 @@ header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdro
 .lang{display:flex;gap:6px}
 .lang button{border:1px solid #d7e0da;background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;color:#064e3b}
 .lang button.on{background:#064e3b;color:#fff}
-.hero{margin:12px;border-radius:22px;overflow:hidden;position:relative;color:#fff;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 18px;background:linear-gradient(180deg,rgba(4,47,36,.15),rgba(4,47,36,.88)),url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1400&q=80') center/cover}
-.hero .kicker{color:#f3d27a;font-weight:800;font-size:13px}
-.hero h1{margin:6px 0;font-size:38px;line-height:1.15}
+.hero{margin:0;border-radius:0;overflow:hidden;position:relative;color:#fff;min-height:92svh;display:flex;flex-direction:column;justify-content:flex-end;padding:28px 18px 34px;isolation:isolate}
+.hero-bg{position:absolute;inset:-4%;z-index:-2;background:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1800&q=80') center/cover;animation:kenburns 24s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translateY(0)}to{transform:scale(1.12) translateY(-2.5%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,32,24,.18) 0%,rgba(3,32,24,.08) 34%,rgba(3,32,24,.72) 72%,#f2f5f3 100%)}
+.hero>*{animation:rise .9s cubic-bezier(.22,1,.36,1) both}
+.hero .kicker{animation-delay:.15s}.hero h1{animation-delay:.3s}.hero p{animation-delay:.45s}.hero .glass{animation-delay:.6s}.hero .trust{animation-delay:.75s}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.trust span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:800}
+.marquee{overflow:hidden;background:#064e3b;color:#f3d27a;padding:11px 0;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee-track{display:flex;gap:34px;width:max-content;white-space:nowrap;font-weight:900;animation:marq 26s linear infinite}
+@keyframes marq{to{transform:translateX(50%)}}
+html[dir=ltr] .marquee-track{animation-name:marqL}@keyframes marqL{to{transform:translateX(-50%)}}
+.hero .kicker{color:#f3d27a;font-weight:900;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{margin:8px 0;font-size:clamp(44px,11vw,76px);line-height:1.08;font-weight:900;text-shadow:0 4px 30px rgba(0,0,0,.35)}
 .gold{background:linear-gradient(90deg,#b8860b,#f3d27a,#d4af37,#f3d27a);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
 @keyframes shine{to{background-position:200% 0}}
-.hero p{margin:4px 0 14px;color:#e8f3ee;font-size:15px}
+.hero p{margin:4px 0 16px;color:#e8f3ee;font-size:17px;max-width:620px;text-shadow:0 2px 14px rgba(0,0,0,.4)}
 .glass{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);border-radius:16px;padding:10px;display:flex;gap:8px}
 .glass input{flex:1;border:0;border-radius:12px;padding:13px;font-size:16px;min-width:0}
 .glass button{border:0;border-radius:12px;padding:0 18px;background:linear-gradient(135deg,#d4af37,#b8860b);color:#1c1603;font-weight:900}
@@ -82,10 +94,10 @@ nav.bottom a.center{margin-top:-26px}
 nav.bottom a.center .ic{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,#e7c65a,#b8860b);color:#064e3b;display:grid;place-items:center;font-size:24px;border:4px solid #fff;box-shadow:0 6px 16px rgba(184,134,11,.4);margin:0 auto}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}.gold{animation:none}}
+@media(prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}.gold{animation:none}.hero-bg,.hero>*,.marquee-track{animation:none}}
 </style>
 </head>
-<body data-version="baladi-v1-20261228">
+<body data-version="baladi-cinematic-v2-20261228">
 <header>
   <div class="brand"><div class="logo">ب</div><div><b>بلدي</b><small data-i="tag">دليل الجالية العربية</small></div></div>
   <div class="lang">
@@ -95,12 +107,14 @@ nav.bottom a.center .ic{width:54px;height:54px;border-radius:50%;background:line
 
 <div id="installBar"><div><b data-i="installT">ثبّت «بلدي» على هاتفك</b><div class="note" style="color:#cfe5da" data-i="installS">يعمل مثل أي تطبيق، من المتصفح مباشرة</div></div><button id="installBtn" data-i="install">تثبيت التطبيق</button></div>
 
-<div class="hero">
+<div class="hero"><div class="hero-bg" aria-hidden="true"></div>
   <div class="kicker" data-i="kicker">باريس · بداية الانطلاق</div>
   <h1><span data-i="h1a">بلدك…</span> <span class="gold" data-i="h1b">أينما كنت</span></h1>
   <p data-i="heroP">محامٍ يتكلم العربية، طبيب يفهمك، متجر حلال قريب، وشحن إلى بلدك — كل ذلك بالعربية في مدينتك.</p>
   <div class="glass"><input id="q" type="search" data-i-ph="searchPh" placeholder="ابحث: محامي، حلال، مترجم…"><button id="searchBtn" data-i="search">ابحث</button></div>
+  <div class="trust"><span>✦ 28 نشاطًا في باريس</span><span>✦ بالعربية أولًا</span><span>✦ محامون · أطباء · حلال · شحن</span></div>
 </div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>باريس ✦ محامون ✦ أطباء ✦ مترجمون محلفون ✦ متاجر حلال ✦ شحن إلى بلدك ✦ بلدك… أينما كنت ✦</span><span>باريس ✦ محامون ✦ أطباء ✦ مترجمون محلفون ✦ متاجر حلال ✦ شحن إلى بلدك ✦ بلدك… أينما كنت ✦</span></div></div>
 
 <div class="chips" id="chips"></div>
 
@@ -207,7 +221,7 @@ function render(){
  const q=($("#q").value||"").trim().toLowerCase();
  const rows=L.map((r,i)=>({r,i})).filter(({r,i})=>(cat==="all"||r[1]===cat)&&(!favOnly||favs.has(i))&&(!q||(r[0]+" "+r[2]+" "+r[3]+" "+(CATS[r[1]].ar)).toLowerCase().includes(q)));
  $("#listTitle").textContent=(favOnly?t("favT"):t("paris"))+" — "+rows.length+" "+t("results");
- $("#grid").innerHTML=rows.map(({r,i})=>`<article class="card"><div class="top"><h3>${r[0]}</h3><button class="fav ${favs.has(i)?"on":""}" data-fav="${i}" aria-label="favorite">${favs.has(i)?"♥":"♡"}</button></div>
+ $("#grid").innerHTML=rows.map(({r,i},idx)=>`<article class="card reveal in" style="transition-delay:${Math.min(idx,8)*70}ms"><div class="top"><h3>${r[0]}</h3><button class="fav ${favs.has(i)?"on":""}" data-fav="${i}" aria-label="favorite">${favs.has(i)?"♥":"♡"}</button></div>
  <span class="cat">${CATS[r[1]][lang]||CATS[r[1]].ar}</span><p>${r[2]}</p><p class="addr">📍 ${r[3]}</p>
  <span class="src">${t("src")}</span>
  <div class="actions">${r[4]?`<a class="call" href="tel:${r[4]}">${t("call")}</a>`:""}<a class="site" href="${r[5]}" target="_blank" rel="noopener">${t("site")}</a></div></article>`).join("");
@@ -236,7 +250,7 @@ $("#installBtn").onclick=async()=>{if(deferred){deferred.prompt();await deferred
 const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add("in")),{threshold:.12});
 document.querySelectorAll(".reveal").forEach(e=>io.observe(e));
 applyLang();
-if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=baladi-v1-20261228",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{})}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js?v=baladi-cinematic-v2-20261228",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{})}
 </script>
 </body>
 </html>
