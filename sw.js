@@ -1,4 +1,4 @@
-// Baladi service worker — baladi-nav-v3-20261228 (network-first, purge old)
+// Baladi service worker — baladi-back-v4-20261228 (network-first, purge old)
 const CACHE = "baladi-shell-nav-v3-20261228";
 const CORE = ["./", "./index.html", "./manifest.webmanifest"];
 self.addEventListener("install", (event) => {
