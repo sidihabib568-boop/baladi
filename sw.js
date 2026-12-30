@@ -1,6 +1,6 @@
-// Baladi service worker — baladi-audit-v7-20261228 (network-first, purge old)
-const CACHE = "baladi-shell-audit-v7-20261228";
-const CORE = ["./", "./index.html", "./manifest.webmanifest"];
+// Baladi service worker — baladi-audit-v8-20261230 (network-first, purge old)
+const CACHE = "baladi-shell-audit-v8-20261230";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon.svg"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
